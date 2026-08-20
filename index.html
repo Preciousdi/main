@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Task Management Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="dashboard-header">
+
+        <div class="header-content">
+
+            <div>
+                <h1>BALOGUN GANIYU</h1>
+                <p>Organize your work and stay productive.</p>
+            </div>
+
+            <button
+                type="button"
+                class="add-task-btn"
+                id="open-task-form"
+            >
+                + Add Task
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN DASHBOARD
+    ========================== -->
+
+    <main class="dashboard-container">
+
+
+        <!-- =========================
+             STATISTICS
+        ========================== -->
+
+        <section class="statistics-grid">
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+                    📋
+                </div>
+
+                <div>
+                    <span class="stat-label">
+                        Total Tasks
+                    </span>
+
+                    <strong id="total-tasks">
+                        0
+                    </strong>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+                    📝
+                </div>
+
+                <div>
+                    <span class="stat-label">
+                        Todo
+                    </span>
+
+                    <strong id="todo-tasks">
+                        0
+                    </strong>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+                    🔄
+                </div>
+
+                <div>
+                    <span class="stat-label">
+                        In Progress
+                    </span>
+
+                    <strong id="progress-tasks">
+                        0
+                    </strong>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+                    ✅
+                </div>
+
+                <div>
+                    <span class="stat-label">
+                        Completed
+                    </span>
+
+                    <strong id="completed-tasks">
+                        0
+                    </strong>
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =========================
+             CREATE TASK MODAL
+        ========================== -->
+
+        <div class="task-modal" id="task-modal" aria-hidden="true">
+
+            <div class="task-modal-content" role="dialog" aria-modal="true" aria-labelledby="form-title">
+
+                <div class="modal-header">
+                    <div>
+                        <h2 id="form-title">Create New Task</h2>
+                        <p>Add a task to your dashboard.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="modal-close-btn"
+                        id="modal-close"
+                        aria-label="Close create task modal"
+                    >
+                        &times;
+                    </button>
+                </div>
+
+                <form id="task-form">
+
+                    <div class="form-grid">
+
+                        <!-- TITLE -->
+                        <div class="form-group">
+                            <label for="task-title">Task Title</label>
+
+                            <input
+                                type="text"
+                                id="task-title"
+                                name="title"
+                                placeholder="Enter task title"
+                                required
+                            >
+
+                            <small
+                                class="error-message"
+                                id="title-error"
+                            ></small>
+                        </div>
+
+                        <!-- DUE DATE -->
+                        <div class="form-group">
+                            <label for="task-due-date">Due Date</label>
+
+                            <input
+                                type="date"
+                                id="task-due-date"
+                                name="dueDate"
+                                required
+                            >
+
+                            <small
+                                class="error-message"
+                                id="date-error"
+                            ></small>
+                        </div>
+
+                        <!-- PRIORITY -->
+                        <div class="form-group">
+                            <label for="task-priority">Priority</label>
+
+                            <select
+                                id="task-priority"
+                                name="priority"
+                                required
+                            >
+                                <option value="">Select priority</option>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+
+                        <!-- STATUS -->
+                        <div class="form-group">
+                            <label for="task-status">Status</label>
+                              <select
+                              id="task-status"
+                              name="status"
+                              required
+                              >
+                               <option value="Todo" selected>Todo</option>
+                              </select>  </div>
+
+                        <!-- DESCRIPTION -->
+                        <div class="form-group full-width">
+                            <label for="task-description">Description</label>
+
+                            <textarea
+                                id="task-description"
+                                name="description"
+                                rows="4"
+                                placeholder="Describe the task..."
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <!-- FORM BUTTONS -->
+                 <div class="form-actions">
+
+             <button
+                type="submit"
+                class="submit-btn"
+                id="submit-task"
+    >
+               Submit
+             </button>
+
+             <button
+               type="button"
+        class="cancel-btn"
+               id="cancel-task"
+    >
+               Cancel
+              </button>
+
+            </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             TASK DASHBOARD
+        ========================== -->
+
+        <section class="tasks-section">
+
+
+            <!-- TASK SECTION HEADER -->
+
+            <div class="tasks-header">
+
+                <div>
+                    <h2>My Tasks</h2>
+
+                    <p>
+                        Manage and track your tasks.
+                    </p>
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="search-container">
+
+                    <label
+                        for="search-input"
+                        class="sr-only"
+                    >
+                        Search tasks
+                    </label>
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search tasks..."
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 FILTERS
+            ========================== -->
+
+            <div class="filters-container">
+
+
+                <div class="filter-group">
+
+                    <label for="status-filter">
+                        Status
+                    </label>
+
+                    <select id="status-filter">
+
+                        <option value="all">
+                            All
+                        </option>
+
+                        <option value="Todo">
+                            Todo
+                        </option>
+
+                        <option value="In Progress">
+                            In Progress
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="priority-filter">
+                        Priority
+                    </label>
+
+                    <select id="priority-filter">
+
+                        <option value="all">
+                            All
+                        </option>
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                        <option value="Medium">
+                            Medium
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="clear-filters"
+                    class="clear-filter-btn"
+                >
+                    Clear Filters
+                </button>
+
+            </div>
+
+
+
+            <!-- =========================
+                 TASK LIST
+            ========================== -->
+
+            <div
+                class="task-list"
+                id="task-list"
+            >
+
+                <!--
+                    JavaScript will render
+                    task cards here.
+                -->
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
