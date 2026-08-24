@@ -1,0 +1,24 @@
+# Vanilla Task Management Dashboard
+
+A responsive task management dashboard built using:
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+
+## Features
+
+- Create tasks
+- Edit tasks
+- Delete tasks
+- Search tasks
+- Filter tasks
+- Priority management
+- Status management
+- Due dates
+- localStorage persistence
+- Dashboard statistics
+
+## Purpose
+
+This project was completed as part of my Vanilla HTML, CSS and JavaScript development assignment.
